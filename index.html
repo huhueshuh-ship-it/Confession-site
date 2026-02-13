@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Confession</title>
+<style>
+    body { 
+        font-family: Arial, sans-serif;
+        background-color: #fff0f5;
+        padding: 20px;
+        color: #333;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    #confession { 
+        margin-top: 20px; 
+        white-space: pre-wrap; 
+        font-size: 20px; 
+    }
+
+    input[type="text"] {
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        font-size: 18px;
+        padding: 10px;
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+
+    button { 
+        margin: 5px; 
+        padding: 10px 20px; 
+        font-size: 18px; 
+        cursor: pointer;
+        font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    #choiceDiv { 
+        margin-top: 20px; 
+        display: none; 
+    }
+</style>
+</head>
+<body>
+
+<h2>Type your name (hint: future wife ni Jovan Banzuela):</h2>
+<input type="text" id="nameInput" placeholder="future wife ni Jovan Banzuela">
+<button onclick="startConfession()">Submit</button>
+
+<div id="choiceDiv">
+    <p id="choiceText"></p>
+    <button onclick="chooseYes()">Yes</button>
+    <button onclick="chooseNo()">No</button>
+</div>
+
+<div id="confession"></div>
+
+<script>
+function typeWriter(text, elementId, delay=30, callback=null) {
+    let i = 0;
+    const el = document.getElementById(elementId);
+    const currentText = el.innerHTML;
+
+    const timer = setInterval(() => {
+        el.innerHTML = currentText + text.substring(0, i + 1);
+        i++;
+        if (i >= text.length) {
+            clearInterval(timer);
+            if(callback) callback();
+        }
+    }, delay);
+}
+
+const message = [
+    "Haiii {name} ko 😘, I'm so grateful to have u in my life.",
+    "Like, dko ineexpect na aabot pala tayo sa ganto HHAWHSHAHAH, kala ko crush-crush lang eh, pero more than crush pala 😍.",
+    "Uhmm ayon lng, jokee, meron pa.",
+    "Alam mo ba, ikaw ung pinaka first ever girl na nilagyan ko ng mga efforts?",
+    "Like todo lagay effort ako kasi gusto ko patunayan sayo na deserve mo matrato ng tama, unlike dun sa past rs mo na hindi ka trinato nung guy nang tama 😔.",
+    "GIGIL ako nun eh 😤😤, sapakin ko yonnn sa pangaa hehe, jowk lng bebii, super sama ko na ata HAAHSHWHAHAHAH",
+    "And baby, ung flowers... yan lng muna hehe, sowwy d pa kasi kaya mamahalinn hehe.",
+    "I hope na maappreciate mo 😚 kahit ganyang bulaklak lng muna hihi, but I promise na bibigyan kita nyan mas upgraded in the future 😚.",
+    "Wag mo masyadong i-push ung sarili mo sa academics ha, pahinga-pahinga din sometimesss.",
+    "And I'm so proud of you, my loveeebabyhoneywifey ko kasi ginagawa mo palagi ung best mooo, grabe talaga, u da besttttt 😍😚.",
+    "Ayon lng my loveee 😍😚, gusto ko lng din malaman mo na ung nararamdaman ko sayo ay totoo.",
+    "Mahal talaga kitaaaa, hindi infatuatedd nararamdaman ko haaaaaaaaaa.",
+    "I promise na hinding-hindi kita iiwan kahit ano man mangyari, okie?",
+    "WAG MONG ISIPIN NA IIWAN KITA HA 😤.",
+    "Never kitang iiwan, okie? I'll be always right by your side, babyyy kouhh.",
+    "\"Till the death do us apart\" naks namann 😝😝 HAHASHWHAHSHWHAHAHA.",
+    "Time check: 12:44 am na, AHAHSHAHAAHAH, s-sleep na din ako after kong matapos dito, okiee?",
+    "Loveyouusomuchh {name},",
+    "andd happy happy happy valentinesss my loveeee 😍😍😚."
+];
+
+let currentLine = 0;
+let userName = "";
+
+function startConfession() {
+    userName = document.getElementById("nameInput").value || "future wife ni Jovan Banzuela";
+    document.getElementById("choiceDiv").style.display = "block";
+    document.getElementById("choiceText").innerText = 
+    userName + ", can u be my first and last greatest loveee, and be the one that I'm gonna marry in the future? 🥺🥺 babyy kouhh 🥺🙏🙏";
+
+    document.getElementById("confession").innerHTML = "";
+    currentLine = 0;
+}
+
+function chooseYes() {
+    typeWriter("\nYeheyyyy labyuu my future wifeyyy 😚😚😚", "confession", 30, () => {
+        showNextLine();
+    });
+}
+
+function chooseNo() {
+    typeWriter("Please try again 🥺😥", "confession", 30);
+}
+
+function showNextLine() {
+    if(currentLine < message.length){
+        const line = message[currentLine].replace(/{name}/g, userName);
+        typeWriter("\n" + line, "confession", 30, () => {
+            currentLine++;
+            showNextLine();
+        });
+    }
+}
+</script>
+
+</body>
+</html>
